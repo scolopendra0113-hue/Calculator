@@ -1,0 +1,31 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 10px;
+
+    background-color: blue;
+    
+    width: 435px;
+    height: 100%;
+}
+
+.btn {
+    font-size: 18px;
+    
+    text-align: center;
+    align-content: center;
+
+    width: 100px;
+    height: 45px;
+    
+    background-color: gray;
+
+    border: 2px;
+    border-radius: 25px;
+}
