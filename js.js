@@ -1,47 +1,64 @@
-/*функция добавления числа в поле ввода*/
+//элементы полей ввода
+const num1 = document.querySelector('.num1')
+const operator = document.querySelector('.operator')
+const num2 = document.querySelector('.num2')
+const result = document.querySelector('.result')
+
+/*элементы кнопок*/
+const del = document.getElementById('del')
+const equals = document.getElementById('equals')
+const num = document.querySelectorAll('.num')
+const sign = document.querySelectorAll('.sign')
+
+//функция добавления числа в поле ввода
 function addNum(text) {
-    if(text !== '*' &&
-        text !== '-' &&
-        text !== '+' &&
-        text !== '/')
+    if (operator.textContent === "") {
     num1.textContent += text
+    } else if (operator.textContent !== "") {
+        num2.textContent += text
+    }
 }
 
 function addOperator(op) {
     operator.textContent = op
 }
 
-/*функция удаления из поля ввода*/
+//функция удаления из поля ввода*/
 function delNum() {
-    num1.textContent = num1.textContent.slice(0, -1)
+    if(result.textContent !== "") {
+        result.textContent = ""
+    } else if (num2.textContent !== "") {
+        num2.textContent = num2.textContent.slice(0, -1)
+    } else if (operator.textContent !== "") {
+        operator.textContent = ""
+    } else {
+        num1.textContent = num1.textContent.slice(0, -1)
+    }
 }
 
-/*элементы полей ввода*/
-const num1 = document.querySelector('.num1')
-const operator = document.querySelector('.operator')
-const num2 = document.querySelector('.num2')
-
-/*элементы кнопок*/
-const del = document.getElementById('del')
-const equals = document.getElementById('equals')
-const btn = document.querySelectorAll('.btn')
-const sign = document.querySelectorAll('.sign')
-
-/*обработчики событий: ввод числа, ввод оператора, удаление числа*/
+//функция получения результата
+function getResult() {
+    result.textContent = '='
+    if (operator.textContent === "+") {
+        result.textContent += (Number(num1.textContent) + Number(num2.textContent)).toString()
+    } else if (operator.textContent === '*') {
+        result.textContent += Number(num1.textContent) * Number(num2.textContent)
+    }
+}
+//обработчики событий: ввод числа, ввод оператора, удаление числа
 sign.forEach(item => item.addEventListener('click', (event) => {
     const operatorText = event.target.textContent
     addOperator(operatorText)
 }))
 
-
-btn.forEach(item => item.addEventListener('click', (event) => {
-    if(item !== del && item !== equals) {
+num.forEach(item => item.addEventListener('click', (event) => {
     const buttonText = event.target.textContent
     addNum(buttonText)
-    }
 }))
 
 del.addEventListener('click', delNum)
+
+equals.addEventListener('click', getResult)
 
 
 /*const one = document.getElementById('one')
