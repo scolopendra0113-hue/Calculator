@@ -5,10 +5,12 @@ const num2 = document.querySelector('.num2')
 const result = document.querySelector('.result')
 
 /*элементы кнопок*/
-const del = document.getElementById('del')
+const delSym = document.getElementById('delSym')
+const remove = document.getElementById('remove')
 const equals = document.getElementById('equals')
 const num = document.querySelectorAll('.num')
 const sign = document.querySelectorAll('.sign')
+const point = document.querySelector('.point')
 
 //функция добавления числа в поле ввода
 function addNum(text) {
@@ -16,6 +18,15 @@ function addNum(text) {
     num1.textContent += text
     } else if (operator.textContent !== "") {
         num2.textContent += text
+    }
+}
+
+//функция для дроби
+function addPoint() {
+    const curentNum = operator.textContent === "" ? num1 : num2
+
+    if (!curentNum.textContent.includes('.')) {
+        curentNum.textContent += '.'
     }
 }
 
@@ -36,16 +47,29 @@ function delNum() {
     }
 }
 
+//функция удаления всего
+function delAll() {
+    num1.textContent = ''
+    num2.textContent = ''
+    operator.textContent = ''
+    result.textContent = ''
+}
+
 //функция получения результата
 function getResult() {
     result.textContent = '='
     if (operator.textContent === "+") {
         result.textContent += (Number(num1.textContent) + Number(num2.textContent)).toString()
     } else if (operator.textContent === '*') {
-        result.textContent += Number(num1.textContent) * Number(num2.textContent)
+        result.textContent += (Number(num1.textContent) * Number(num2.textContent)).toString()
+    } else if (operator.textContent === '/') {
+        result.textContent += (Number(num1.textContent) / Number(num2.textContent)).toString()
+    } else if (operator.textContent === '-') {
+        result.textContent += (Number(num1.textContent) - Number(num2.textContent)).toString()
     }
 }
-//обработчики событий: ввод числа, ввод оператора, удаление числа
+
+//обработчики событий: ввод числа, ввод оператора, удаление числа, получение результата
 sign.forEach(item => item.addEventListener('click', (event) => {
     const operatorText = event.target.textContent
     addOperator(operatorText)
@@ -56,9 +80,14 @@ num.forEach(item => item.addEventListener('click', (event) => {
     addNum(buttonText)
 }))
 
-del.addEventListener('click', delNum)
+point.addEventListener('click', addPoint)
+
+delSym.addEventListener('click', delNum)
+
+remove.addEventListener('click', delAll)
 
 equals.addEventListener('click', getResult)
+
 
 
 /*const one = document.getElementById('one')
